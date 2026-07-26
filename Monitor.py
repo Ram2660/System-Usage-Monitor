@@ -1,6 +1,8 @@
 import psutil as ps
 import os
 import time
+from datetime import datetime as dt
+from datetime import timedelta as td
 
 def cpu_usage():
     print( """
@@ -32,6 +34,36 @@ def disk_usage():
     print(f"Free: {Disk.free/(1024**3):.2f} GB")
     print(f"Percentage Used {Disk.percent:.2f}%")
 
+from datetime import datetime as dt
+import psutil as ps
+
+def time_diff():
+    print("""
+=====================
+       UPTIME
+=====================""")
+    
+    boot_time = dt.fromtimestamp(ps.boot_time())
+    current_time = dt.now()
+
+    uptime = current_time - boot_time
+
+    total_seconds = int(uptime.total_seconds())
+
+    days = total_seconds // (24 * 3600)
+    total_seconds %= (24 * 3600)
+
+    hours = total_seconds // 3600
+    total_seconds %= 3600
+
+    minutes = total_seconds // 60
+    seconds = total_seconds % 60
+
+    print(f"Boot Time : {boot_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Uptime    : {days} Days {hours} Hours {minutes} Minutes {seconds} Seconds")
+    
+    
+
 
 while True:
     
@@ -46,6 +78,7 @@ while True:
     cpu_usage()
     memory_usage()
     disk_usage()
+    time_diff()
+      
     
-    time.sleep(2)
-    
+    time.sleep(2)  
